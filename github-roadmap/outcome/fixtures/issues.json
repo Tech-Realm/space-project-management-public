@@ -1,0 +1,44 @@
+[
+ {
+  "number": 1,
+  "title": "Sign in with phone",
+  "state": "CLOSED",
+  "milestone": {
+   "title": "v1.0"
+  },
+  "labels": [
+   {
+    "name": "auth"
+   }
+  ]
+ },
+ {
+  "number": 2,
+  "title": "Order history page",
+  "state": "OPEN",
+  "milestone": {
+   "title": "v1.0"
+  },
+  "labels": []
+ },
+ {
+  "number": 3,
+  "title": "Wallet top-up",
+  "state": "OPEN",
+  "milestone": {
+   "title": "v1.1"
+  },
+  "labels": [
+   {
+    "name": "payments"
+   }
+  ]
+ },
+ {
+  "number": 4,
+  "title": "Dark mode",
+  "state": "OPEN",
+  "milestone": null,
+  "labels": []
+ }
+]

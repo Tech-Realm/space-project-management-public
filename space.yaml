@@ -1,0 +1,9 @@
+id: project-management-public
+title: "Project management (public packs)"
+category: enterprise
+category_title: "Enterprise & templates"
+visibility: public-approved
+owner: waleed
+description: "Public packs from the project-management space: 3 complete public packs."
+license: MIT
+env: []

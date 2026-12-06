@@ -1,0 +1,99 @@
+{
+ "steps": [
+  {
+   "op": "create",
+   "as": "i1",
+   "record": {
+    "title": "Login page 500 on bad password",
+    "type": "bug",
+    "priority": "p0",
+    "points": 2
+   }
+  },
+  {
+   "op": "create",
+   "as": "i2",
+   "record": {
+    "title": "Export invoices as CSV",
+    "points": 5,
+    "sprint": "S12"
+   }
+  },
+  {
+   "op": "create",
+   "as": "i3",
+   "record": {
+    "title": "Upgrade Postgres",
+    "type": "chore",
+    "points": 3
+   }
+  },
+  {
+   "op": "move",
+   "id": "$i1",
+   "to": "todo"
+  },
+  {
+   "op": "move",
+   "id": "$i1",
+   "to": "in_progress",
+   "set": {
+    "assignee": "dev-1"
+   }
+  },
+  {
+   "op": "move",
+   "id": "$i1",
+   "to": "done",
+   "expect_error": "not allowed"
+  },
+  {
+   "op": "move",
+   "id": "$i1",
+   "to": "review"
+  },
+  {
+   "op": "move",
+   "id": "$i1",
+   "to": "done",
+   "set": {
+    "done_at": "2026-12-02T15:00"
+   },
+   "expect": {
+    "state": "done"
+   }
+  },
+  {
+   "op": "list",
+   "where": {
+    "status": "backlog"
+   },
+   "expect": {
+    "count": 2
+   }
+  },
+  {
+   "op": "metric",
+   "name": "rollup",
+   "args": {
+    "by": "status",
+    "sum": "points"
+   },
+   "expect": {
+    "rollup": {
+     "done": 2.0,
+     "backlog": 8.0
+    }
+   }
+  },
+  {
+   "op": "export",
+   "format": "csv",
+   "file": "issues.csv",
+   "expect": {
+    "rows": 3,
+    "read_back": 3
+   }
+  }
+ ]
+}

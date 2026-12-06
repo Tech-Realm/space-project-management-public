@@ -1,0 +1,66 @@
+{
+ "id_prefix": "ISS",
+ "state_field": "status",
+ "fields": {
+  "title": {
+   "required": true
+  },
+  "type": {
+   "enum": [
+    "bug",
+    "feature",
+    "chore"
+   ],
+   "default": "feature"
+  },
+  "priority": {
+   "enum": [
+    "p0",
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "default": "p2"
+  },
+  "points": {
+   "type": "number",
+   "min": 0,
+   "default": "1"
+  },
+  "status": {
+   "enum": [
+    "backlog",
+    "todo",
+    "in_progress",
+    "review",
+    "done"
+   ],
+   "default": "backlog"
+  },
+  "assignee": {},
+  "sprint": {},
+  "done_at": {
+   "type": "datetime"
+  }
+ },
+ "transitions": {
+  "backlog": [
+   "todo"
+  ],
+  "todo": [
+   "in_progress",
+   "backlog"
+  ],
+  "in_progress": [
+   "review",
+   "todo"
+  ],
+  "review": [
+   "done",
+   "in_progress"
+  ],
+  "done": [
+   "review"
+  ]
+ }
+}

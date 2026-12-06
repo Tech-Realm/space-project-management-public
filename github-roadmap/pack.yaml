@@ -1,0 +1,27 @@
+name: "github-roadmap"
+version: "1.0.0"
+category: "enterprise"
+summary: "Turn GitHub issues and milestones into a markdown roadmap with % done (read-only)"
+needs: {"env": [], "tools": ["gh", "python3"]}
+tested_with: ["claude-opus-4"]
+license: "MIT"
+rights: "Our own spec, glue code and synthetic fixtures (TechRealm), MIT; upstream projects are referenced by repo + pinned version, not copied"
+status: "tested"
+public_candidate: true
+level: L2
+outcome_id: "pm-roadmap"
+outcome: "Turn GitHub issues and milestones into a markdown roadmap with % done (read-only)"
+inputs: "see spec/SPEC.md Steps; fixtures in outcome/fixtures"
+tools: "gh, python3"
+compute: own
+domain_knowledge: "spec/SPEC.md + spec/source.md"
+verifies: "roadmap; gh-cli-read-only"
+evidence: "outcome/results.json (run r_ef17c0e589, route gh-cli, 2026-12-04; 2 checks passed)"
+reliability: "1/1"
+cost: "measured: ~0.46s local compute per run, API $0 (free route gh-cli)"
+compatibility: "macOS 15 + Python 3.9+ (author machine); Linux expected, untested"
+routes:
+  - {"id": "gh-cli", "cost": "free", "run": "gh issue list --state all --limit 500 --json number,title,state,milestone,labels > issues.json && python3 code/roadmap.py issues.json", "needs": {"tools": ["gh", "python3"]}, "note": "read-only; uses the gh login, no token in env"}
+paid_required: false
+own_route: gh-cli
+authored_by: agent:content
