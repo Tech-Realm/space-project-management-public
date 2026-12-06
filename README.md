@@ -9,8 +9,7 @@
 
 | Pack | Version | Summary | Keys (env names) | Checks |
 |---|---|---|---|---|
-| [github-roadmap](github-roadmap/) | 1.0.0 | Turn GitHub issues and milestones into a markdown roadmap with % done (read-only) | - | L2 test-verified · 2/2 via gh-cli · reliability 7/7 |
-| [issue-flow](issue-flow/) | 1.0.0 | Move issues through backlog, todo, in progress, review and done with points, then export | - | L2 test-verified · 2/2 via stdlib-reference · reliability 7/7 |
+| [project-management-toolkit](project-management-toolkit/) | 1.0.0 | 2 small project management tools in one pack, each with its own spec, fixture and check: github-roadmap, issue-flow. | - | L1 executed · 4/4 via local · reliability 1/1 |
 
 Keys this space uses (names only; values stay in each user's vault): none
 

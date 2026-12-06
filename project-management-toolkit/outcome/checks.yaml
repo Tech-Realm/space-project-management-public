@@ -1,0 +1,7 @@
+checks:
+  - {"name": "github-roadmap.roadmap", "run": "cd tools/github-roadmap && { mkdir -p outcome/out && python3 code/roadmap.py outcome/fixtures/issues.json outcome/fixtures/milestones.json > outcome/out/ROADMAP.md && grep -c '' outcome/out/ROADMAP.md >/dev/null && head -3 outcome/out/ROADMAP.md ; }", "expect_regex": "## v1.0 \\(due 2026-12-20\\) - 50% done \\(1/2\\)"}
+  - {"name": "github-roadmap.gh-cli-read-only", "run": "cd tools/github-roadmap && { command -v gh >/dev/null && gh issue list --help | head -1 ; }", "expect_regex": "List issues"}
+  - {"name": "issue-flow.reference-flow", "run": "cd tools/issue-flow && { python3 code/refflow.py scenario code/schema.json outcome/fixtures/scenario.json --out outcome/out ; }", "expect_stdout": "FLOW OK"}
+  - {"name": "issue-flow.export-readable", "run": "cd tools/issue-flow && { python3 -c \"import glob,os;fs=glob.glob('outcome/out/*.csv')+glob.glob('outcome/out/*.json');assert fs and all(os.path.getsize(f)>20 for f in fs);print('EXPORTS',len(fs))\" ; }", "expect_regex": "EXPORTS [1-9]"}
+rubric:
+  - "Each tool's result is correct on a file of your own."
